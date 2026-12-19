@@ -103,3 +103,22 @@ window.addEventListener('scroll', scheduleFloatingContact, {passive:true});
 window.addEventListener('resize', scheduleFloatingContact, {passive:true});
 window.addEventListener('pageshow', scheduleFloatingContact);
 updateFloatingContact();
+
+// Telegram links. On phones, open the Telegram app directly (tg://), which does not go through t.me:
+// some mobile networks block or break t.me. If the app does not open (not installed), fall back to the
+// t.me page. On computers the t.me link works as usual.
+const touchScreen = matchMedia('(pointer: coarse)');
+document.querySelectorAll('a[data-telegram]').forEach(link => link.addEventListener('click', event => {
+  if (!touchScreen.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const web = link.href;
+  let left = false;
+  const away = () => { left = true; };
+  document.addEventListener('visibilitychange', away, {once: true});
+  window.addEventListener('pagehide', away, {once: true});
+  window.location.href = `tg://resolve?domain=${encodeURIComponent(link.dataset.telegram)}`;
+  setTimeout(() => {
+    document.removeEventListener('visibilitychange', away);
+    if (!left && document.visibilityState === 'visible') window.location.href = web;
+  }, 1500);
+}));
