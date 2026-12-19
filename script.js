@@ -1,70 +1,56 @@
-const workflow = document.querySelector('#how-it-works');
-document.querySelectorAll('[data-open-workflow]').forEach(link => {
-  link.addEventListener('click', event => {
-    event.preventDefault();
-    workflow.open = true;
-    workflow.querySelector('summary').focus({ preventScroll: true });
-    workflow.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-  });
-});
-// One native scroll surface keeps wheel, touch, keys and topic links in sync.
-const gallery = document.querySelector('.report-gallery');
+// The sample report. The page itself scrolls (no inner scroll box). The topic list follows: on wide
+// screens it is the sidebar; on phones it is a strip stuck to the top whose current topic slides to
+// the middle, with the topics already passed sliding off to the left.
 const sidebar = document.querySelector('.report-sidebar');
 const topicNav = document.querySelector('.report-topics');
 const sheetLinks = [...document.querySelectorAll('[data-sheet]')];
 const sheets = [...document.querySelectorAll('.report-sheet')];
-const mobileReport = matchMedia('(max-width: 700px)');
+const phone = matchMedia('(max-width: 700px)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let activeSheet = -1;
 let scheduled = false;
 
-function headerHeight() {
-  return mobileReport.matches ? sidebar.getBoundingClientRect().height : 0;
+function stuckHeight() {
+  return phone.matches ? sidebar.getBoundingClientRect().height : 0;
 }
-function highlightSheet(index) {
-  if (activeSheet === index) return;
+function centreTopic(link, behavior) {
+  if (!phone.matches) return;
+  const left = link.offsetLeft - (topicNav.clientWidth - link.offsetWidth) / 2;
+  topicNav.scrollTo({left, behavior});
+}
+function highlightSheet(index, force) {
+  if (activeSheet === index && !force) return;
   activeSheet = index;
   sheetLinks.forEach((link, i) => {
-    if (i === index) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
+    link.toggleAttribute('aria-current', i === index);
+    link.classList.toggle('is-past', i < index);
   });
-  // Keep the current topic visible in the phone's horizontal navigation.
-  if (mobileReport.matches) {
-    const link = sheetLinks[index];
-    topicNav.scrollTo({left:link.offsetLeft - topicNav.offsetLeft - (topicNav.clientWidth-link.clientWidth)/2, behavior:'instant'});
-  }
+  centreTopic(sheetLinks[index], reducedMotion.matches ? 'instant' : 'smooth');
 }
 function updateActiveSheet() {
   scheduled = false;
-  const center = headerHeight() + (innerHeight - headerHeight()) / 2;
+  const top = stuckHeight();
+  const line = top + (innerHeight - top) * (phone.matches ? 0.35 : 0.5);
   let closest = 0;
-  let distance = Infinity;
   sheets.forEach((sheet, index) => {
-    const rect = sheet.getBoundingClientRect();
-    const delta = Math.abs(rect.top + rect.height / 2 - center);
-    if (delta < distance) { closest = index; distance = delta; }
+    if (sheet.getBoundingClientRect().top <= line) closest = index;
   });
   highlightSheet(closest);
 }
 function scheduleUpdate() {
   if (!scheduled) { scheduled = true; requestAnimationFrame(updateActiveSheet); }
 }
-function measureSidebar() {
-  gallery.style.setProperty('--report-nav-height', `${sidebar.getBoundingClientRect().height}px`);
-  scheduleUpdate();
-}
 sheetLinks.forEach((link, index) => link.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  const top = scrollY + sheets[index].getBoundingClientRect().top - headerHeight();
-  window.scrollTo({top, behavior: reducedMotion.matches || event.detail === 0 ? 'instant' : 'smooth'});
-  scheduleUpdate();
+  const behavior = reducedMotion.matches || event.detail === 0 ? 'instant' : 'smooth';
+  const y = scrollY + sheets[index].getBoundingClientRect().top - stuckHeight() + 1;
+  window.scrollTo({top: y, behavior});
 }));
-window.addEventListener('scroll', scheduleUpdate, {passive:true});
-window.addEventListener('resize', measureSidebar, {passive:true});
-window.addEventListener('pageshow', measureSidebar);
-new ResizeObserver(measureSidebar).observe(sidebar);
-measureSidebar();
+window.addEventListener('scroll', scheduleUpdate, {passive: true});
+window.addEventListener('resize', () => { if (activeSheet >= 0) highlightSheet(activeSheet, true); scheduleUpdate(); }, {passive: true});
+phone.addEventListener('change', () => highlightSheet(Math.max(activeSheet, 0), true));
+updateActiveSheet();
 const priceNumbers = [...document.querySelectorAll('[data-price]')];
 const formatPrice = value => `₹${new Intl.NumberFormat('en-IN').format(value)}`;
 const pricingSection = document.querySelector('#pricing');

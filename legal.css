@@ -12,3 +12,78 @@
 .footer-links{display:flex;flex-wrap:wrap;gap:12px 26px}.footer-links a:hover{color:#fff;text-decoration:underline}
 .footer-links a:focus-visible{outline:2px solid #b8d2b9;outline-offset:3px}
 .site-footer{border-top:1px solid #ffffff1f}
+
+/* The sample report: real report pages (a fictional borrower) shown as pictures. */
+.report-page img{display:block;width:100%;height:auto;max-height:none;box-shadow:none;border-radius:4px;border:1px solid #e4e8df}
+.report-page{max-width:880px}
+.report-note .report-pdf{display:inline-block;margin-top:8px;color:#d9e7b0;border-bottom:1px solid #d9e7b066}
+.report-note .report-pdf:hover{color:#fff}
+.report-scroll,.report-sheet,.report-page{width:100%;box-sizing:border-box}
+@media(max-width:700px){.report-page{padding:12px}.report-page .report-toolbar{margin-bottom:10px}}
+@media(max-width:700px){.report-sheet .report-content.report-page{display:block}}
+
+/* ---------------------------------------------------------------- sample report, page-scrolled */
+.report-scroll{height:auto;max-height:none;overflow:visible}
+.report-topics a{transition:opacity 220ms var(--ease-out),color 220ms var(--ease-out)}
+
+@media(max-width:700px){
+  .report-gallery{display:block;width:100vw;margin-left:calc((100% - 100vw)/2);padding:0;background:#dce4d7}
+  /* The topic strip sticks to the top of the screen while the pages scroll under it. */
+  .report-sidebar{position:sticky;top:0;z-index:5;width:100%;height:auto;min-height:0;padding:14px 0 0;
+    background:#203f33;box-shadow:0 6px 18px #1c392e1f;display:block}
+  .report-intro{padding:0 20px}
+  .report-intro>p,.report-note{display:none}
+  .report-intro h2{font-size:17px;line-height:1.2;margin:0}
+  .report-intro h2 br{display:none}
+  .report-topics{display:flex;flex-direction:row;flex-wrap:nowrap;gap:28px;overflow-x:auto;overflow-y:hidden;
+    padding:12px 50% 14px;margin:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    mask-image:linear-gradient(to right,transparent 0,black 18%,black 82%,transparent 100%)}
+  .report-topics::-webkit-scrollbar{display:none}
+  .report-topics a{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 0;white-space:nowrap;opacity:.45}
+  .report-topics a b{font-size:16px}
+  .report-topics a span{font-size:11px}
+  .report-topics a[aria-current]{opacity:1}
+  .report-topics a.is-past{opacity:0}
+  /* Pages one under another at their own height, no screen-tall boxes. */
+  .report-scroll{display:block;padding:14px 12px 28px;background:#dce4d7}
+  .report-sheet{display:block;height:auto;min-height:0;padding:0;margin:0 0 14px;scroll-margin-top:0}
+  .report-sheet .report-content.report-page{display:block;max-width:none;padding:12px;border-radius:8px}
+  .report-page .report-toolbar{font-size:10px;margin-bottom:10px;padding-bottom:10px}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){.report-topics a{transition:none}}
+
+/* ---------------------------------------------------------------- contact: a compact band, not a screen */
+.contact{min-height:0;height:auto;padding:clamp(44px,5vw,64px) clamp(24px,7vw,110px)}
+.contact-inner{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px 48px}
+.contact h2{font-size:clamp(30px,3.2vw,42px);margin:0 0 10px}
+.contact-actions{margin-top:0}
+@media(max-width:700px){
+  .contact{padding:40px 20px}
+  .contact-inner{grid-template-columns:1fr}
+  .contact h2{font-size:30px}
+  .contact-actions{margin-top:6px}
+}
+@media(max-width:700px){.report-gallery{height:auto;min-height:0;max-height:none;overflow:visible}}
+.contact-inner>h2,.contact-inner>p{grid-column:1}
+.contact-inner>.contact-actions{grid-column:2;grid-row:1/span 2}
+@media(max-width:700px){.contact-inner>.contact-actions{grid-column:1;grid-row:auto}}
+.pricing{min-height:0;padding-bottom:clamp(56px,6vw,80px)}
+
+/* ---------------------------------------------------------------- pricing fits one phone screen */
+@media(max-width:700px){
+  .pricing{padding:40px 20px 44px}
+  .pricing-heading{margin-bottom:20px}
+  .pricing-eyebrow{margin-bottom:8px}
+  .pricing-heading h2{font-size:34px;line-height:1.08}
+  .pricing-options{gap:10px}
+  .pricing-plan,.pricing-plan-featured{min-height:0;padding:16px 18px;display:grid;
+    grid-template-columns:1fr auto;grid-template-areas:"top price" "limit price";align-items:center;gap:4px 12px}
+  .pricing-plan-top{grid-area:top;margin:0}
+  .pricing-plan-top h3{font-size:16px}
+  .pricing-price{grid-area:price;margin:0;text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+  .pricing-price .price-number{font-size:32px;line-height:1}
+  .pricing-price small{font-size:11px;margin-top:2px}
+  .pricing-limit{grid-area:limit;margin:0;padding:0;border:0}
+  .pricing-limit strong{font-size:17px}
+  .pricing-limit span{font-size:11px}
+}
