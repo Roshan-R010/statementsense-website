@@ -1,0 +1,16 @@
+shots/
+.taste-skill/
+
+# Downloaded AI skills and their lock file: tools, not part of the website
+.agents/
+skills-lock.json
+
+# Reference material (competitor screenshots, inspiration): keep off GitHub
+proanalyser/
+deisgn-ideas/
+
+# Windows folder settings
+desktop.ini
+
+# Unused local motion-skill assets
+assets/motion/
