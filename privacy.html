@@ -17,39 +17,38 @@
     </header>
     <main id="main" class="legal">
       <h1>StatementSense Privacy Policy</h1>
-      <p class="legal-date">Last updated: 19 December 2026</p>
+      <p class="legal-date">Last updated: 23 December 2026</p>
 <p>StatementSense is a Telegram bot (@Statementsensebot) that turns bank statement PDFs into a lending report. This policy explains what we collect, why, who it goes to, and how long we keep it. Contact: <a href="mailto:hey.statementsense@gmail.com">hey.statementsense@gmail.com</a></p>
 <h2>1. What we keep</h2>
 <ul>
-<li>Your Telegram user id</li>
-<li>Your plan, when it ends, and your payment records (payment link, amount, date)</li>
-<li>When each report was made, to count reports against your plan</li>
+<li>Your Telegram ID, visit times and activity records for access, security and support. When you first start the bot, the operator may receive your name, username and ID.</li>
+<li>Plan dates, team membership, first names, payment links, amounts and payment status for billing and access.</li>
+<li>Report and AI usage times to manage plan limits.</li>
 </ul>
-<p>We do not keep your statements, your reports or your statement passwords.</p>
 <h2>2. Your statements</h2>
-<ul>
-<li>Statements you send are stored in a private temporary folder only while your report is made.</li>
-<li>They are deleted as soon as the report is sent, when you tap Start over, or after 1 hour unused.</li>
-<li>If a PDF is locked, you send its password once. We use it only to open the file, delete your message from the chat, and never store or log it.</li>
-<li>Our logs never contain file names or statement text.</li>
-</ul>
+<p>We use the PDF and its filename, account details, balances, dates, transaction descriptions, amounts and information about other parties to prepare your report. Use a private chat and send only statements you are authorised to share.</p>
+<p>Telegram encrypts uploads and replies in transit. Bot chats are cloud chats without end-to-end encryption. Telegram stores messages, statements and reports on its servers. Copies may also remain on connected devices.</p>
+<p>Send only the PDF password when asked. Never send a banking password, PIN or OTP. The bot keeps the PDF password in session memory and may try it on other files in that session. It tries to delete the password message. Check the chat in case deletion fails.</p>
 <h2>3. Who else sees your data</h2>
+<p><strong>Statement review.</strong> Statements that cannot be processed accurately or require support for unfamiliar formats may be securely accessed for troubleshooting, improving statement recognition and correcting processing errors. Working copies are targeted for deletion within 48 hours of submission. Customer financial information is never sold.</p>
+<p>The bot may automatically send the full unlocked PDF, filename, your Telegram ID and diagnostic details to the StatementSense operator in a separate Telegram chat. This may happen before you request a report or even when a report succeeds. The operator may download the file for manual review. The PDF password is excluded.</p>
 <ul>
-<li>Razorpay processes payments. You pay on Razorpay&#x27;s page; we never see your card, UPI or bank login details. Razorpay&#x27;s privacy policy applies to that payment.</li>
-<li>Anthropic (Claude AI): only if your statement is from a bank layout our reader does not know yet, the text of its first page is sent to Anthropic&#x27;s Claude to identify the columns. The rest of the statement is not sent. Under Anthropic&#x27;s commercial terms this data is not used to train their models, and they delete it within 30 days.</li>
-<li>Our developer: for that same case, an unlocked copy of the PDF is sent to our developer so the bank can be supported in future. It is deleted within 7 days.</li>
-<li>Telegram carries all messages, under Telegram&#x27;s own privacy policy.</li>
+<li><strong>Anthropic (Claude AI).</strong> For unfamiliar layouts, we may send masked text from page one and sometimes the start of page two to identify columns and labels. Dates and bank details may remain and masking can miss information. We do not send Claude the PDF or password.</li>
+<li><strong>Razorpay.</strong> Payment links include payer and plan holder Telegram IDs, plan information, amount and timing. Razorpay handles checkout under its <a href="https://razorpay.com/privacy/">privacy policy</a>.</li>
+<li><strong>Your team.</strong> The plan buyer sees member names and report counts. Members see the buyer’s name. Team membership alone gives no access to other members’ statements or reports.</li>
+<li><strong>Telegram.</strong> Messages and files are handled under <a href="https://telegram.org/privacy">Telegram’s privacy policy</a>.</li>
 </ul>
 <p>We do not sell your data or use it for advertising.</p>
 <h2>4. How long we keep it</h2>
 <ul>
-<li>Statements: until the report is sent, or 1 hour unused (see section 2).</li>
-<li>Forwarded PDFs from new bank layouts: up to 7 days.</li>
-<li>Account and report records: while you use the bot.</li>
-<li>Payment records: as long as Indian tax and accounting law requires.</li>
+<li>Temporary working files normally clear after successful delivery, when you use /clear or Start over, or after about one hour of inactivity. Failed delivery may leave files for retry. Active jobs or outages can delay cleanup.</li>
+<li>For manual review, the bot attempts chat deletion about 47 hours after forwarding. Computer cleanup is manual. Delays or errors can cause us to miss the 48-hour target.</li>
+<li>/clear does not erase Telegram history, manual review copies or information already shared with providers. Delete your own messages and downloads separately.</li>
+<li>Account, usage and payment records survive session cleanup for access, billing, support and legal recordkeeping. We keep payment records as required by Indian tax and accounting law.</li>
 </ul>
 <h2>5. Your rights</h2>
-<p>You can ask for a copy of your data, or for it to be deleted, by emailing <a href="mailto:hey.statementsense@gmail.com">hey.statementsense@gmail.com</a> with your Telegram id (the bot&#x27;s /myid command shows it). We reply within 30 days. Payment records we must keep by law are kept even after a deletion request.</p>
+<p>To ask about sharing, request access, correction or deletion, withdraw permission or complain, email <a href="mailto:hey.statementsense@gmail.com">hey.statementsense@gmail.com</a>. Borrowers can contact us directly even if someone else submitted the file. Include the approximate upload date and, if available, your Telegram ID (/myid). Do not attach a statement or password.</p>
+<p>We may need to verify your identity or authority. We reply within 30 days. Withdrawal may prevent us from completing the report. We may retain records required by law.</p>
 <h2>6. Who can use StatementSense</h2>
 <p>The bot is for lenders, brokers and businesses assessing borrowers, aged 18 or over. Only send statements you are allowed to share for this purpose.</p>
 <h2>7. Changes</h2>
